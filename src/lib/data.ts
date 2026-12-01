@@ -99,6 +99,27 @@ export const PROJECTS: Project[] = [
     accent: "#ff7a59",
   },
   {
+    slug: "night-edition",
+    name: "Night Edition",
+    category: "Story Driving Game",
+    url: "https://imran-rasheed.itch.io/night-edition",
+    domain: "imran-rasheed.itch.io/night-edition",
+    role: "Full Stack Developer",
+    platform: "Web · desktop",
+    summary:
+      "A story-driven 3D driving game in the browser, told in ten connected chapters over a single night. Your sister, a reporter, has gone missing, and you have until sunrise to bring her home. It takes about 40 minutes to play and is published on itch.io.",
+    highlights: [
+      "Built through prompt-driven development with Claude",
+      "Every chapter is a different job: tailing on foot and by car, stealth, escorting a witness, police chases and a final pursuit",
+      "A living city with traffic, pedestrians and police, and a clock that moves from sunset through rain to sunrise",
+      "An original synth soundtrack made in code, plus SDK integrations for game portals with saved progress and ads between chapters",
+    ],
+    stack: ["Three.js", "WebGL2", "JavaScript", "Web Audio", "Blender + Python", "Game portal SDKs"],
+    shot: { desktop: "/projects/nightedition.webp" },
+    focus: "object-center",
+    accent: "#6f9bff",
+  },
+  {
     slug: "job-apply-batch",
     name: "Job Apply Batch",
     category: "AI Automation · CLI",
@@ -297,7 +318,7 @@ export const EXPERIENCE: Job[] = [
       "Developed reusable, accessible UI libraries with Shadcn/UI, Tailwind CSS and Bootstrap, which made designs more consistent and sped up delivery.",
       "Improve load times, Core Web Vitals and SEO-friendly markup across production sites.",
       "Shipped products across marketplace, e-commerce, hospitality and real-estate industries, working closely with designers and project managers.",
-      "Ship complete projects through AI engineering with Claude Code and Claude Opus 5, from spec and plan to build, tests and debugging, including three games and an AI job-application pipeline.",
+      "Ship complete projects through AI engineering with Claude Code and Claude Opus 5, from spec and plan to build, tests and debugging, including four games and an AI job-application pipeline.",
     ],
   },
   {
@@ -309,5 +330,18 @@ export const EXPERIENCE: Job[] = [
       "Developed reusable UI components and layouts that work consistently across browsers and screen sizes.",
       "Integrated frontend screens with REST APIs in close collaboration with backend developers and designers.",
     ],
+  },
+];
+
+export const EDUCATION = [
+  {
+    period: "2013 — 2017",
+    degree: "Bachelor of Science in Software Engineering (BSSE)",
+    institute: "Virtual University of Pakistan",
+  },
+  {
+    period: "2010",
+    degree: "Matriculation",
+    institute: "Iqra Grammar School",
   },
 ];

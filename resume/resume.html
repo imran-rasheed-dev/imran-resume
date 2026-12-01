@@ -8,13 +8,17 @@
     <meta charset="utf-8" />
     <title>Imran Rasheed — Full Stack Developer</title>
     <meta name="author" content="Imran Rasheed" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=block"
-      rel="stylesheet"
-    />
     <style>
+      /* Static (non-variable) TrueType fonts from Fontsource 5.3.0, stored next to this file.
+         Chrome embeds variable web fonts as Type 3, which some older ATS parsers read badly;
+         static TrueType fonts are embedded as CID TrueType, which every parser handles. */
+      @font-face { font-family: "Geist"; font-weight: 400; src: url("fonts/geist-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Geist"; font-weight: 500; src: url("fonts/geist-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Geist"; font-weight: 600; src: url("fonts/geist-latin-600-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Geist Mono"; font-weight: 400; src: url("fonts/geist-mono-latin-400-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Geist Mono"; font-weight: 500; src: url("fonts/geist-mono-latin-500-normal.woff2") format("woff2"); }
+      @font-face { font-family: "Bricolage Grotesque"; font-weight: 700; src: url("fonts/bricolage-grotesque-latin-700-normal.woff2") format("woff2"); }
+
       @page {
         size: A4;
         margin: 15mm 16mm 14mm;
@@ -51,6 +55,7 @@
       h2,
       h3 {
         font-family: "Bricolage Grotesque", "Geist", sans-serif;
+        font-weight: 700;
         color: var(--ink);
         letter-spacing: -0.01em;
       }
@@ -65,8 +70,14 @@
         line-height: 1;
         letter-spacing: -0.03em;
       }
-      h1 .dot {
-        color: var(--accent);
+      /* the dot is decoration only, so parsers read the name as "Imran Rasheed" */
+      h1::after {
+        content: "";
+        display: inline-block;
+        width: 0.16em;
+        height: 0.16em;
+        margin-left: 0.05em;
+        background: var(--accent);
       }
       .title {
         margin-top: 5pt;
@@ -96,6 +107,7 @@
         margin-top: 13pt;
       }
       h2 {
+        break-after: avoid;
         display: flex;
         align-items: center;
         gap: 8pt;
@@ -153,10 +165,10 @@
       }
 
       /* projects */
+      /* one column: in two columns parsers read both titles, then both descriptions */
       .projects {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10pt 18pt;
+        gap: 8.5pt;
       }
       .project {
         break-inside: avoid;
@@ -179,9 +191,19 @@
         color: var(--accent);
       }
       .project p {
-        margin-top: 2.5pt;
+        margin-top: 2pt;
         font-size: 8.9pt;
         line-height: 1.45;
+      }
+      .project-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 14pt;
+        margin-top: 2pt;
+      }
+      .project-meta .stack,
+      .project-meta .link {
+        margin-top: 0;
       }
       .stack {
         margin-top: 3pt;
@@ -198,6 +220,24 @@
         color: var(--muted);
       }
 
+      /* education */
+      .edu {
+        display: grid;
+        gap: 7pt;
+      }
+      .edu-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12pt;
+      }
+      .edu-item h3 {
+        font-size: 10.2pt;
+      }
+      .edu-item p {
+        font-size: 9pt;
+      }
+
       /* skills */
       .skills {
         display: grid;
@@ -207,6 +247,10 @@
       .skills dt {
         font-weight: 600;
         color: var(--ink);
+      }
+      .skills dt,
+      .skills dd {
+        break-inside: avoid;
       }
       .skills dd {
         color: var(--body);
@@ -219,7 +263,7 @@
   </head>
   <body>
     <header>
-      <h1>Imran Rasheed<span class="dot">.</span></h1>
+      <h1>Imran Rasheed</h1>
       <div class="title">Full Stack Developer</div>
       <div class="contact">
         <span><b>Phone / WhatsApp:</b> <a href="https://wa.me/923351275273">0335-1275273</a></span>
@@ -257,7 +301,7 @@
           <li>Developed reusable, accessible UI libraries with Shadcn/UI, Tailwind CSS and Bootstrap, which made designs more consistent and sped up delivery.</li>
           <li>Improve load times, Core Web Vitals and SEO-friendly markup across production sites.</li>
           <li>Shipped products across marketplace, e-commerce, hospitality and real-estate industries, working closely with designers and project managers.</li>
-          <li>Ship complete projects through AI engineering with Claude Code and Claude Opus 5, from spec and plan to build, tests and debugging, including three games and an AI job-application pipeline.</li>
+          <li>Ship complete projects through AI engineering with Claude Code and Claude Opus 5, from spec and plan to build, tests and debugging, including four games and an AI job-application pipeline.</li>
         </ul>
       </div>
 
@@ -271,6 +315,26 @@
           <li>Developed reusable UI components and layouts that work consistently across browsers and screen sizes.</li>
           <li>Integrated frontend screens with REST APIs in close collaboration with backend developers and designers.</li>
         </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <div class="edu-item">
+          <div>
+            <h3>Virtual University of Pakistan</h3>
+            <p>Bachelor of Science in Software Engineering (BSSE)</p>
+          </div>
+          <span class="when">2013 – 2017</span>
+        </div>
+        <div class="edu-item">
+          <div>
+            <h3>Iqra Grammar School</h3>
+            <p>Matriculation</p>
+          </div>
+          <span class="when">2010</span>
+        </div>
       </div>
     </section>
 
@@ -290,63 +354,61 @@
       </dl>
     </section>
 
-    <section class="page-break">
+    <section>
       <h2>Selected Projects</h2>
       <div class="projects">
         <div class="project">
           <div class="project-head"><h3>YouHook</h3><span class="tag">Rental Marketplace</span></div>
           <p>Two-sided peer-to-peer marketplace for renting anything: a Next.js web app, an admin dashboard and a TypeScript Express API. Stripe payments and Plaid payouts, Socket.io chat, Redis + BullMQ jobs, AWS S3 uploads and Google Maps search.</p>
-          <div class="stack">Next.js · Express · TypeScript · MongoDB · Redis · Socket.io · Stripe · AWS S3</div>
-          <a class="link" href="https://staging.youhook.com/">staging.youhook.com</a>
+          <div class="project-meta"><div class="stack">Next.js · Express · TypeScript · MongoDB · Redis · Socket.io · Stripe · AWS S3</div><a class="link" href="https://staging.youhook.com/">staging.youhook.com</a></div>
         </div>
 
         <div class="project">
           <div class="project-head"><h3>Shopfaymont</h3><span class="tag">E-commerce Platform</span></div>
           <p>Full e-commerce platform for a watch retailer: storefront, back-office console and API. It started as three separate apps (a NestJS API, an admin console and a storefront), which I merged into one Next.js app.</p>
-          <div class="stack">Next.js · TypeScript · Prisma · PostgreSQL · Redis · Zod · Vitest</div>
-          <a class="link" href="https://www.shopfaymont.com/">shopfaymont.com</a>
+          <div class="project-meta"><div class="stack">Next.js · TypeScript · Prisma · PostgreSQL · Redis · Zod · Vitest</div><a class="link" href="https://www.shopfaymont.com/">shopfaymont.com</a></div>
         </div>
 
         <div class="project">
           <div class="project-head"><h3>Roadster: Reveal</h3><span class="tag">3D Browser Game</span></div>
           <p>GTA-style 3D browser game built through prompt-driven development with Claude Opus 5: a showroom, a stunt arena and a 3 × 3 km open world. Procedural Blender models, a physically based sky and custom vehicle physics.</p>
-          <div class="stack">Three.js · WebGL2 · JavaScript · Blender + Python · glTF / GLB · Vercel</div>
-          <a class="link" href="https://roadster-reveal.vercel.app/">roadster-reveal.vercel.app</a>
+          <div class="project-meta"><div class="stack">Three.js · WebGL2 · JavaScript · Blender + Python · glTF / GLB · Vercel</div><a class="link" href="https://roadster-reveal.vercel.app/">roadster-reveal.vercel.app</a></div>
+        </div>
+
+        <div class="project">
+          <div class="project-head"><h3>Night Edition</h3><span class="tag">Story Driving Game</span></div>
+          <p>Story-driven 3D driving game in the browser, built through prompt-driven development with Claude: ten connected chapters over one night, about 40 minutes. Tailing, stealth, escort and chase missions in a living city with traffic and police, and a synth soundtrack made in code. Published on itch.io.</p>
+          <div class="project-meta"><div class="stack">Three.js · WebGL2 · JavaScript · Web Audio · Blender + Python · Game portal SDKs</div><a class="link" href="https://imran-rasheed.itch.io/night-edition">imran-rasheed.itch.io/night-edition</a></div>
         </div>
 
         <div class="project">
           <div class="project-head"><h3>Job Apply Batch</h3><span class="tag">AI Automation · CLI</span></div>
           <p>AI job-application pipeline built with Claude Opus 5. It collects jobs from 14 sources, removes duplicates, scores each job against my profile, writes and sends personalised emails through Gmail, and writes a PDF report.</p>
-          <div class="stack">TypeScript · Node.js · Claude API · Gmail API · SQLite · Zod · Vitest</div>
-          <span class="link muted">Private repository</span>
+          <div class="project-meta"><div class="stack">TypeScript · Node.js · Claude API · Gmail API · SQLite · Zod · Vitest</div><span class="link muted">Private repository</span></div>
         </div>
 
         <div class="project">
           <div class="project-head"><h3>Seekho Khelo</h3><span class="tag">Kids Learning Game</span></div>
           <p>Offline learning game for children aged 3–10 in English and Urdu, built with Claude Opus 5. Kids explore a 3D island with eight activities, from letter tracing and counting to jigsaw puzzles.</p>
-          <div class="stack">Unity 6 · C# · URP · Kenney 3D assets · Text-to-speech · Android</div>
-          <span class="link muted">Android · offline</span>
+          <div class="project-meta"><div class="stack">Unity 6 · C# · URP · Kenney 3D assets · Text-to-speech · Android</div><span class="link muted">Android · offline</span></div>
         </div>
 
         <div class="project">
           <div class="project-head"><h3>The Jolly Pops Arcade</h3><span class="tag">Kids Arcade</span></div>
           <p>Mobile arcade app for a children's entertainment brand, built with Claude Opus 5 from the client's game proposal and design sheets, with most of the art, animation and music supplied by the client.</p>
-          <div class="stack">Unity 6 · C# · iOS · Android · Python art pipeline · Unit tests</div>
-          <span class="link muted">iOS · Android</span>
+          <div class="project-meta"><div class="stack">Unity 6 · C# · iOS · Android · Python art pipeline · Unit tests</div><span class="link muted">iOS · Android</span></div>
         </div>
 
         <div class="project">
           <div class="project-head"><h3>Play Lounge</h3><span class="tag">Venue Booking</span></div>
           <p>Platform for discovering and booking premium venues for nights out, celebrations and corporate events, with a personal event concierge, search by venue, location and category, and member sign-up.</p>
-          <div class="stack">Next.js · React · Tailwind CSS</div>
-          <a class="link" href="https://www.playlounge.city/">playlounge.city</a>
+          <div class="project-meta"><div class="stack">Next.js · React · Tailwind CSS</div><a class="link" href="https://www.playlounge.city/">playlounge.city</a></div>
         </div>
 
         <div class="project">
           <div class="project-head"><h3>Hoy Hoy Ibiza</h3><span class="tag">Real Estate &amp; Concierge</span></div>
           <p>The online home of an Ibiza real-estate and concierge brand, covering property management, property sales and concierge services, with a blog, a business directory and WhatsApp lead capture.</p>
-          <div class="stack">React · Tailwind CSS · Responsive</div>
-          <a class="link" href="https://hoyhoyibiza.com/">hoyhoyibiza.com</a>
+          <div class="project-meta"><div class="stack">React · Tailwind CSS · Responsive</div><a class="link" href="https://hoyhoyibiza.com/">hoyhoyibiza.com</a></div>
         </div>
       </div>
     </section>
